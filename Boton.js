@@ -18,6 +18,7 @@ var CONSEJOS = {
   placas:         'El socket debe coincidir con tu procesador, y el tipo de memoria (DDR4 o DDR5) con tus módulos de RAM.',
   ram:            'Compra el kit completo en lugar de mezclar módulos distintos, y activa el perfil XMP o EXPO en la BIOS para alcanzar la velocidad anunciada.',
   almacenamiento: 'Los SSD NVMe se instalan directamente en la placa: confirma que tiene una ranura M.2 libre.',
+  equipos:        'Revisa el espacio interior de la caja para la tarjeta gráfica y el disipador, así como el flujo de aire frontal.',
   perifericos:    'Antes de elegir, comprueba las conexiones libres de tu equipo (USB, HDMI o DisplayPort).'
 };
 
@@ -38,6 +39,10 @@ function normalizar(t) {
 
 function buscarProducto(id) {
   return PRODUCTOS.find(function (p) { return p.id === id; });
+}
+
+function rutaImagen(id) {
+  return id === 'ram-05b' ? 'img/ram-05.jpg' : 'img/' + id + '.jpg';
 }
 
 function imagenProvisional() {
@@ -135,7 +140,7 @@ function tarjetaProducto(p) {
   var url = 'Detalle.html?id=' + p.id;
   return '<article class="tarjeta">' +
     (descuento(p) ? '<span class="insignia">−' + descuento(p) + ' %</span>' : '') +
-    '<a class="tarjeta__foto" href="' + url + '"><img src="img/' + p.id + '.jpg" alt="' + p.nombre + '" loading="lazy" onerror="this.onerror=null;this.src=imagenProvisional()"></a>' +
+    '<a class="tarjeta__foto" href="' + url + '"><img src="' + rutaImagen(p.id) + '" alt="' + p.nombre + '" loading="lazy" onerror="this.onerror=null;this.src=imagenProvisional()"></a>' +
     '<div class="tarjeta__cuerpo">' +
       '<p class="tarjeta__categoria">' + p.marca + ' · ' + CATEGORIAS[p.categoria].nombre + '</p>' +
       '<h3><a href="' + url + '">' + p.nombre + '</a></h3>' +
@@ -155,6 +160,11 @@ function pintarProductos(contenedor, lista) {
 
 // ---------- Cabecera y pie comunes ----------
 function montarEstructura() {
+  if (!document.querySelector('link[rel="icon"]')) {
+    document.head.insertAdjacentHTML('beforeend',
+      '<link rel="icon" type="image/jpeg" href="img/logo-voltrix.jpg">');
+  }
+
   if (!document.querySelector('.franja')) {
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="franja">Envío gratis desde 100 € · Garantía de 3 años · Usa el código VOLTRIX10 y ahorra un 10 %</div>');
@@ -170,10 +180,9 @@ function montarEstructura() {
     '<a class="saltar" href="#contenido">Saltar al contenido</a>' +
     '<header class="cabecera"><div class="contenedor cabecera__fila">' +
     '<a class="logo" href="index.html" aria-label="Voltrix, ir al inicio">' +
-    '<svg viewBox="0 0 240 64" width="150" height="40" aria-hidden="true"><defs><linearGradient id="gLogo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>' +
-    '<rect x="1.25" y="1.25" width="61.5" height="61.5" rx="16" fill="#171923" stroke="url(#gLogo)" stroke-width="2.5"/>' +
-    '<polyline points="17,19 32,46 47,19" fill="none" stroke="url(#gLogo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<text x="80" y="44" font-family="\'Segoe UI\',\'Helvetica Neue\',Arial,sans-serif" font-size="36" font-weight="700" fill="#f2f3f8" textLength="150" lengthAdjust="spacing">voltrix</text></svg></a>' +
+      '<img src="img/logo-voltrix.jpg" alt="Voltrix" width="44" height="44" onerror="this.style.display=\'none\'">' +
+      '<span class="logo__texto">voltrix</span>' +
+    '</a>' +
     '<form class="buscador-cab" action="Catalogo.html" role="search">' +
     '<input id="buscador-cab" name="q" type="search" placeholder="Buscar componentes, marcas…" aria-label="Buscar en la tienda">' +
     '<button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>' +
@@ -285,7 +294,7 @@ function iniciarDetalle() {
   }).join('');
 
   cont.innerHTML =
-    '<div class="detalle__foto"><img src="img/' + p.id + '.jpg" alt="' + p.nombre + '" onerror="this.onerror=null;this.src=imagenProvisional()"></div>' +
+    '<div class="detalle__foto"><img src="' + rutaImagen(p.id) + '" alt="' + p.nombre + '" onerror="this.onerror=null;this.src=imagenProvisional()"></div>' +
     '<div><p class="migas"><a href="' + CATEGORIAS[p.categoria].pagina + '">' + CATEGORIAS[p.categoria].nombre + '</a> · ' + p.marca + '</p>' +
     '<h1>' + p.nombre + '</h1>' + valoracionHTML(p) +
     '<div class="caja-compra">' +
@@ -298,7 +307,7 @@ function iniciarDetalle() {
     '<div class="detalle__extra">' +
       '<section><h2>Lo más importante</h2><ul class="mini-specs mini-specs--grande">' + clave + '</ul></section>' +
       '<section><h2>Descripción</h2><p>' + p.descripcion + '</p></section>' +
-      '<section><h2>Antes de comprar</h2><p class="consejo">' + CONSEJOS[p.categoria] + '</p></section>' +
+      '<section><h2>Antes de comprar</h2><p class="consejo">' + (CONSEJOS[p.categoria] || '') + '</p></section>' +
       '<section><h2>Especificaciones técnicas</h2><table class="tabla-specs"><tbody>' + filas + '</tbody></table></section>' +
     '</div>';
 
@@ -347,7 +356,7 @@ function pintarCarrito() {
   var lineas = carrito.map(function (l) {
     var p = buscarProducto(l.id);
     return '<li class="linea">' +
-      '<img src="img/' + p.id + '.jpg" alt="" onerror="this.onerror=null;this.src=imagenProvisional()">' +
+      '<img src="' + rutaImagen(p.id) + '" alt="" onerror="this.onerror=null;this.src=imagenProvisional()">' +
       '<div><a href="Detalle.html?id=' + p.id + '">' + p.nombre + '</a><p class="linea__unidad">' + formatoPrecio(p.precio) + ' / ud.</p>' +
       '<button class="enlace-boton" type="button" data-accion="quitar" data-id="' + p.id + '">Quitar</button></div>' +
       '<div class="linea__derecha"><div class="cantidad">' +
