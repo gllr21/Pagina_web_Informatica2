@@ -52,6 +52,16 @@ function imagenProvisional() {
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 
+function logoRespaldo() {
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56">' +
+    '<rect width="210" height="56" rx="10" fill="#171923"/>' +
+    '<polygon points="16,12 31,12 38,34 45,12 60,12 43,46 33,46" fill="#8b5cf6"/>' +
+    '<polygon points="41,9 32,27 40,27 35,47 51,25 42,25" fill="#22d3ee"/>' +
+    '<text x="72" y="38" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="-0.5">voltrix</text>' +
+    '</svg>';
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
 function estrellas(n) {
   var r = Math.round(n);
   return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r);
@@ -180,8 +190,7 @@ function montarEstructura() {
     '<a class="saltar" href="#contenido">Saltar al contenido</a>' +
     '<header class="cabecera"><div class="contenedor cabecera__fila">' +
     '<a class="logo" href="index.html" aria-label="Voltrix, ir al inicio">' +
-      '<img src="img/logo-voltrix.jpg" alt="Voltrix" width="44" height="44" onerror="this.style.display=\'none\'">' +
-      '<span class="logo__texto">voltrix</span>' +
+      '<img src="img/logo-voltrix.jpg" alt="Voltrix" onerror="this.onerror=null;this.src=logoRespaldo()">' +
     '</a>' +
     '<form class="buscador-cab" action="Catalogo.html" role="search">' +
     '<input id="buscador-cab" name="q" type="search" placeholder="Buscar componentes, marcas…" aria-label="Buscar en la tienda">' +
@@ -241,8 +250,7 @@ function iniciarCatalogo() {
     if (est.orden === 'desc') { lista.sort(function (a, b) { return b.precio - a.precio; }); }
     if (est.orden === 'nota') { lista.sort(function (a, b) { return b.nota - a.nota; }); }
 
-    pintarProductos($('productos'), lista);
-    $('resultados').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos');
+    pintarProductos($('productos'), lista);$('resultados').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos');
   }
 
   if ($('filtros')) {
@@ -269,8 +277,7 @@ function iniciarCatalogo() {
   });
 
   $('buscador').value = est.texto;
-  $('buscador').addEventListener('input', function (e) { est.texto = e.target.value.trim(); aplicar(); });
-  $('orden').addEventListener('change', function (e) { est.orden = e.target.value; aplicar(); });
+  $('buscador').addEventListener('input', function (e) { est.texto = e.target.value.trim(); aplicar(); });$('orden').addEventListener('change', function (e) { est.orden = e.target.value; aplicar(); });
 
   pintarPanel();
   aplicar();
