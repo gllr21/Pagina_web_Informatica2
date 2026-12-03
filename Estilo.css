@@ -47,7 +47,7 @@ h2 { font-size: 1.6rem; margin-bottom: 24px; }
 
 .cabecera {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(15, 16, 22, .88);
+  background: rgba(15, 16, 22, .92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linea);
 }
@@ -56,24 +56,15 @@ h2 { font-size: 1.6rem; margin-bottom: 24px; }
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   flex-shrink: 0;
 }
 .logo img {
-  width: 44px;
-  height: 44px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid rgba(139, 92, 246, .45);
-  box-shadow: 0 4px 14px -4px rgba(139, 92, 246, .45);
-}
-.logo__texto {
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -.03em;
-  background: linear-gradient(120deg, #ffffff 45%, #c4b5fd 80%, var(--cian) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  height: 46px;
+  width: auto;
+  max-width: 175px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
 }
 
 .buscador-cab { position: relative; flex: 1; max-width: 400px; }
@@ -158,13 +149,11 @@ button.boton { cursor: pointer; font: inherit; font-weight: 600; }
   padding: 96px 0 84px;
   background: radial-gradient(ellipse 70% 50% at 75% 15%, rgba(124, 58, 237, .18), transparent 70%);
 }
-.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 18ch; letter-spacing: -.02em; }
-@supports (-webkit-background-clip: text) {
-  .hero h1 {
-    background: linear-gradient(120deg, #ffffff 35%, #c4b5fd 72%, var(--cian) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  max-width: 18ch;
+  letter-spacing: -.02em;
+  color: var(--texto);
 }
 .hero__texto { color: var(--apagado); font-size: 1.15rem; max-width: 54ch; margin: 24px 0 36px; }
 .hero__botones { display: flex; flex-wrap: wrap; gap: 14px; }
