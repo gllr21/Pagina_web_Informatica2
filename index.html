@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltrix · Componentes y hardware PC</title>
+  <link rel="stylesheet" href="Estilo.css">
+  <script src="productos.js" defer></script>
+  <script src="Boton.js" defer></script>
+</head>
+<body data-pagina="inicio">
+  <!-- La franja, cabecera y pie los inserta Boton.js -->
+  <main id="contenido">
+    <section class="hero">
+      <div class="contenedor">
+        <h1>Monta tu próximo PC sin cuellos de botella.</h1>
+        <p class="hero__texto">Procesadores, gráficas, placas base y almacenamiento seleccionados con especificaciones claras, stock real y envío en 24/48 h.</p>
+        <div class="hero__botones">
+          <a class="boton boton--principal" href="Catalogo.html">Explorar catálogo</a>
+          <a class="boton boton--secundario" href="#destacados-sec">Ver ofertas destacadas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="tit-categorias">
+      <div class="contenedor">
+        <h2 id="tit-categorias">Categorías principales</h2>
+        <div class="categorias">
+          <a href="Procesadores.html">
+            <strong>Procesadores</strong>
+            <span>AMD Ryzen e Intel Core para gaming y creación</span>
+          </a>
+          <a href="Graficas.html">
+            <strong>Tarjetas gráficas</strong>
+            <span>Radeon RX y GeForce RTX para 1080p, 1440p y 4K</span>
+          </a>
+          <a href="Placas.html">
+            <strong>Placas base</strong>
+            <span>Chipsets AM4, AM5 y LGA 1700 en ATX y Micro-ATX</span>
+          </a>
+          <a href="RAM.html">
+            <strong>Memoria RAM</strong>
+            <span>Kits DDR4 y DDR5 con perfiles XMP y EXPO</span>
+          </a>
+          <a href="Almacenamiento.html">
+            <strong>Almacenamiento</strong>
+            <span>SSD NVMe M.2 PCIe 4.0 de alta velocidad</span>
+          </a>
+          <a href="Perifericos.html">
+            <strong>Periféricos</strong>
+            <span>Monitores competitivos de altos Hz, ratones y más</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="destacados-sec" class="seccion" aria-labelledby="tit-destacados">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2 id="tit-destacados">Destacados de la semana</h2>
+          <a class="enlace-ver-todo" href="Catalogo.html">Ver todo el catálogo →</a>
+        </div>
+        <div id="destacados" class="productos"></div>
+      </div>
+    </section>
+
+    <section id="ventajas" class="seccion" aria-labelledby="tit-ventajas">
+      <div class="contenedor">
+        <h2 id="tit-ventajas">Por qué comprar en Voltrix</h2>
+        <ul class="ventajas">
+          <li>
+            <strong>Envío gratis desde 100 €</strong>
+            <span>Entrega rápida en 24/48 horas laborables con seguimiento en tiempo real.</span>
+          </li>
+          <li>
+            <strong>3 años de garantía</strong>
+            <span>Gestión directa de RMA y soporte técnico especializado en hardware.</span>
+          </li>
+          <li>
+            <strong>30 días de devolución</strong>
+            <span>Si cambias de idea con tu configuración, te devolvemos el importe íntegro.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Voltrix</title>
+  <link rel="stylesheet" href="Estilo.css">
+  <script src="productos.js" defer></script>
+  <script src="Boton.js" defer></script>
+</head>
+<body data-pagina="contacto">
+  <main id="contenido" class="pagina">
+    <div class="contenedor">
+      <h1>Contacto</h1>
+      <p class="pagina__intro">¿Dudas sobre un componente o quieres un presupuesto a medida para tu equipo? Escríbenos y te respondemos en menos de 24 horas.</p>
+      <div class="contacto-layout">
+        <div>
+          <form id="form-contacto" novalidate>
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" data-regla="texto" required autocomplete="name">
+              <p class="error"></p>
+            </div>
+            <div class="campo">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" data-regla="email" required autocomplete="email">
+              <p class="error"></p>
+            </div>
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" data-regla="mensaje" required></textarea>
+              <p class="error"></p>
+            </div>
+            <button class="boton boton--principal" type="submit">Enviar mensaje</button>
+          </form>
+          <p id="resultado" class="resultado" role="status" tabindex="-1"></p>
+        </div>
+        <aside class="datos-tienda">
+          <h2>Datos de la tienda</h2>
+          <p><strong>Dirección</strong>Calle de la Electrónica, 12, 45001 Toledo</p>
+          <p><strong>Teléfono</strong>925 00 00 00</p>
+          <p><strong>Correo</strong>contacto@voltrix.test</p>
+          <p><strong>Horario</strong>Lunes a viernes, de 9:00 a 20:00</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periféricos · Voltrix</title>
+  <link rel="stylesheet" href="Estilo.css">
+  <script src="productos.js" defer></script>
+  <script src="Boton.js" defer></script>
+</head>
+<body data-pagina="categoria" data-categoria="perifericos">
+  <main id="contenido" class="pagina">
+    <div class="contenedor">
+      <h1>Periféricos</h1>
+      <p class="pagina__intro">Monitores de altos hercios, teclados mecánicos y ratones de precisión.</p>
+      <div class="listado">
+        <aside id="panel-filtros" class="panel-filtros" aria-label="Filtros"></aside>
+        <section>
+          <div class="barra-filtros">
+            <input id="buscador" class="control" type="search" placeholder="Buscar en esta categoría" aria-label="Buscar en esta categoría">
+            <select id="orden" class="control" aria-label="Ordenar por">
+              <option value="rel">Relevancia</option>
+              <option value="asc">Precio: de menor a mayor</option>
+              <option value="desc">Precio: de mayor a menor</option>
+              <option value="nota">Mejor valorados</option>
+            </select>
+            <p id="resultados" class="resultados" role="status"></p>
+          </div>
+          <div id="productos" class="productos"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

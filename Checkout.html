@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra · Voltrix</title>
+  <link rel="stylesheet" href="Estilo.css">
+  <script src="productos.js" defer></script>
+  <script src="Boton.js" defer></script>
+</head>
+<body data-pagina="checkout">
+  <main id="contenido" class="pagina">
+    <div class="contenedor">
+      <h1>Finalizar compra</h1>
+      <div id="checkout-contenido">
+        <div class="checkout-layout">
+          <form id="form-checkout" novalidate>
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" data-regla="texto" required autocomplete="name">
+              <p class="error"></p>
+            </div>
+            <div class="campo">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" data-regla="email" required autocomplete="email">
+              <p class="error"></p>
+            </div>
+            <div class="campo">
+              <label for="direccion">Dirección de envío</label>
+              <input id="direccion" name="direccion" type="text" data-regla="texto" required autocomplete="street-address">
+              <p class="error"></p>
+            </div>
+            <div class="fila-doble">
+              <div class="campo">
+                <label for="ciudad">Ciudad</label>
+                <input id="ciudad" name="ciudad" type="text" data-regla="texto" required autocomplete="address-level2">
+                <p class="error"></p>
+              </div>
+              <div class="campo">
+                <label for="cp">Código postal</label>
+                <input id="cp" name="cp" type="text" inputmode="numeric" maxlength="5" data-regla="cp" required autocomplete="postal-code">
+                <p class="error"></p>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="pago">Método de pago</label>
+              <select id="pago" name="pago" required>
+                <option value="">Elige una opción</option>
+                <option value="tarjeta">Tarjeta (simulado)</option>
+                <option value="transferencia">Transferencia (simulado)</option>
+                <option value="contrareembolso">Contrareembolso (simulado)</option>
+              </select>
+              <p class="error"></p>
+            </div>
+            <button class="boton boton--principal" type="submit">Confirmar pedido</button>
+          </form>
+          <aside id="checkout-resumen" class="resumen"></aside>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
